@@ -1,0 +1,6 @@
+build/
+.gradle/
+out/
+*.class
+# 图标以 base64 文本入库，构建时由 build.sh 自动还原
+src/main/resources/assets/etcos/icon.png
