@@ -62,6 +62,8 @@ p = Path('build/stage/fabric.mod.json')
 p.write_text(p.read_text().replace('"version": "${version}"', f'"version": "{version}"'))
 PY
 cp -r build/manual/. build/stage/
+# base64 图标源文件只用于仓库入库，不进 jar
+find build/stage -name '*.base64' -delete
 
 echo "[ETCOS] 生成 $OUT"
 (cd build/stage && "$JAVAC_HOME/jar" cf "../etcos-push-${VERSION}.jar" .)
