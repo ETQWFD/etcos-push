@@ -3,7 +3,7 @@
   "id": "etcos",
   "version": "${version}",
   "name": "ETCOS 推送模组",
-  "description": "服务端模组推送核心（Minecraft 26.2 / Java 25）：纯网络模组，不注册任何方块、物品或实体，Java 玩家进服自动同步服务端全部模组，基岩版/互通玩家不推送。",
+  "description": "服务端模组推送核心（Minecraft 26.3 / Java 25）：纯网络模组，不注册任何方块、物品或实体，Java 玩家进服自动同步服务端全部模组，基岩版/互通玩家不推送。",
   "authors": ["ETCOS"],
   "license": "All-Rights-Reserved",
   "icon": "assets/etcos/icon.png",
@@ -15,7 +15,7 @@
   "depends": {
     "fabricloader": ">=0.20.1",
     "fabric-api": "*",
-    "minecraft": "26.2",
+    "minecraft": "26.3",
     "java": ">=25"
   }
 }

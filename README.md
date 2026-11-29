@@ -1,9 +1,9 @@
 # ETCOS Push
 
-Minecraft **26.2（1.26.5）Fabric** 服务端模组自动推送：玩家进服后自动把服务端 `mods/` 里的模组同步到客户端，客户端落盘后无需重启即可生效。
+Minecraft **26.3（1.26.5）Fabric** 服务端模组自动推送：玩家进服后自动把服务端 `mods/` 里的模组同步到客户端，客户端落盘后无需重启即可生效。
 
 - **服务端 jar 与客户端 jar 是同一个文件**，两边都放 `mods/` 即可。
-- 协议 **v2**，两端必须同时使用 `1.26.5+26.2`。
+- 协议 **v2**，两端必须同时使用 `1.26.6+26.3`。
 
 ## 功能
 
@@ -38,10 +38,10 @@ Minecraft **26.2（1.26.5）Fabric** 服务端模组自动推送：玩家进服�
 
 ```bash
 bash build.sh
-# 产物：build/etcos-push-1.26.5+26.2.jar
+# 产物：build/etcos-push-1.26.6+26.3.jar
 ```
 
-依赖放在 `../registrationlist/libs`（可用环境变量 `ETCOS_LIBS=路径` 覆盖）：Minecraft 26.2 client jar、Fabric Loader 0.20.1、Fabric API 0.161.0+26.2 及 gson / slf4j / brigadier / authlib / datafixerupper / fastutil / netty / jspecify。
+依赖放在 `../registrationlist/libs`（可用环境变量 `ETCOS_LIBS=路径` 覆盖）：Minecraft 26.3 client jar、Fabric Loader 0.20.1、Fabric API 0.167.0+26.3 及 gson / slf4j / brigadier / authlib / datafixerupper / fastutil / netty / jspecify。
 
 ### GitHub Actions（推荐）
 
@@ -54,11 +54,11 @@ bash build.sh
 
 ## 安装
 
-1. 服务端 `mods/` 放入 `etcos-push-1.26.5+26.2.jar`，启动一次生成配置。
+1. 服务端 `mods/` 放入 `etcos-push-1.26.6+26.3.jar`，启动一次生成配置。
 2. 客户端 `.minecraft/mods/` 放入**同一个 jar**。
-3. 进服后自动同步；两端版本不一致时会提示“协议过旧，请更新到 1.26.5+26.2”。
+3. 进服后自动同步；两端版本不一致时会提示“协议过旧，请更新到 1.26.6+26.3”。
 
-## 1.26.5+26.2 修复内容
+## 1.26.6+26.3 修复内容
 
 - 进度条增加实时速度与剩余秒数（不足 1 秒显示“计算速度中…”）。
 - **修复推送中断后再次进服不再推送**：客户端原来从不断线清理、`.part` 文件句柄在 Windows 上残留导致下次进服无法创建临时文件而永久中止；现在断线即清理、新握手先清理、同 id 残留句柄先关闭、临时文件名冲突自动加时间戳兜底。
@@ -69,3 +69,10 @@ bash build.sh
 ## 许可
 
 源码公开；`fabric.mod.json` 版权字段为 All Rights Reserved，商用请先联系作者。
+
+## 1.26.6+26.3（Minecraft 26.3）
+
+- 全量移植到 Minecraft 26.3：适配 authlib 10.0.77（`net.minecraft.server.players.NameAndId` 新构造签名）、brigadier 1.3.11。
+- Fabric API 升级到 0.167.0+26.3，Fabric Loader 0.20.1，Java 25。
+- 协议保持 v2，功能与 1.26.5+26.2 完全一致：速度/剩余秒数进度条、断线重推、按内容跳过、两阶段兼容预检。
+- 已在 26.3 真实服务端启动验证：`推送模组 v1.26.6+26.3 初始化完成，协议 v2`、`Done`、预热扫描正常。

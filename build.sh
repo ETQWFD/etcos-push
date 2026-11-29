@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION="1.26.5+26.2"
+VERSION="1.26.6+26.3"
 OUT="build/etcos-push-${VERSION}.jar"
 # 依赖目录：默认复用 registrationlist/libs；CI 里通过 ETCOS_LIBS=libs 指定
 LIBS="${ETCOS_LIBS:-../registrationlist/libs}"
